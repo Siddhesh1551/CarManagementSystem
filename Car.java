@@ -73,10 +73,10 @@ public class Car extends Vehical implements Comparable<Car>,Comparator<Car>{
 	@Override
 	public int compareTo(Car car) {
 		if(this.getVehicalPrice()>car.getVehicalPrice()) {
-			return -1;
+			return 1;
 		}
 		else if(this.getVehicalPrice()<car.getVehicalPrice()) {
-			return 1;
+			return -1;
 		}
 		else {
 			return 0;
@@ -86,7 +86,7 @@ public class Car extends Vehical implements Comparable<Car>,Comparator<Car>{
 	 //override comparator method
 	 @Override
 	 public int compare(Car c1, Car c2) {
-		 return Double.compare(c1.getVehicalPrice(),c2.getVehicalPrice());
+		 return Double.compare(c2.getVehicalPrice(),c1.getVehicalPrice());
 	 }	
 	
 	//print car List
