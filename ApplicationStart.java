@@ -18,45 +18,45 @@ public class ApplicationStart {
 //		car.printCarList();
 
 
-//		System.out.println("Using Iterator and without using StramAPI:-");
-//		car.printCarList();
-//		System.out.println();
-//		car.totalPriceOfCar();
-//		car.averagePriceOfCar();
-//		car.countOfCars();
-//		car.maxPriceOfCar();
-//		car.minPriceOfCar();
-//		System.out.println();
-//		car.carHasPetrolAsFuel();
-//		System.out.println();
-//		car.carHasDieselAsFuel();
-//		System.out.println();
-//		car.carHasCNGAsFuel();
-//		System.out.println();
-//		car.sortCarPriceFromLowerToHigher();
-//		System.out.println();
-//		car.sortCarPriceFromHigherToLower();
-//		System.out.println();
-//		
-//		System.out.println("Codes Using StreamAPI:-");
-//		car.printCarListUsingStramAPI();
-//		System.out.println();
-//		car.totalPriceOfCarUsingStreamAPI();
-//		car.averagePriceOfCarUsingStreamAPI();
-//		car.countCarsUsingStramAPI();
-//		car.maxPriceOfCarUsingStreamAPI();
-//		car.minPriceOfCarUsingStreamAPI();
-//		System.out.println();
-//		car.carHasPetrolAsFuelUsingStreamAPI();
-//		System.out.println();
-//		car.carHasDieselAsFuelUsingStreamAPI();
-//		System.out.println();
-//		car.carHasCNGAsFuelUsingStreamAPI();
-//		System.out.println();
-//		System.out.println();
-//		car.sortCarPriceFromLowerToHigherUsingStreamAPI();
-//		System.out.println();
-//		car.sortCarPriceFromHigherToLowerUsingStreamAPI();
+		System.out.println("Using Iterator and without using StramAPI:-");
+		car.printCarList();
+		System.out.println();
+		car.totalPriceOfCar();
+		car.averagePriceOfCar();
+		car.countOfCars();
+		car.maxPriceOfCar();
+		car.minPriceOfCar();
+		System.out.println();
+		car.carHasPetrolAsFuel();
+		System.out.println();
+		car.carHasDieselAsFuel();
+		System.out.println();
+		car.carHasCNGAsFuel();
+		System.out.println();
+		car.sortCarPriceFromLowerToHigher();
+		System.out.println();
+		car.sortCarPriceFromHigherToLower();
+		System.out.println();
+	
+		System.out.println("Codes Using StreamAPI:-");
+		car.printCarListUsingStramAPI();
+		System.out.println();
+		car.totalPriceOfCarUsingStreamAPI();
+		car.averagePriceOfCarUsingStreamAPI();
+		car.countCarsUsingStramAPI();
+		car.maxPriceOfCarUsingStreamAPI();
+		car.minPriceOfCarUsingStreamAPI();
+		System.out.println();
+		car.carHasPetrolAsFuelUsingStreamAPI();
+		System.out.println();
+		car.carHasDieselAsFuelUsingStreamAPI();
+		System.out.println();
+		car.carHasCNGAsFuelUsingStreamAPI();
+		System.out.println();
+		System.out.println();
+		car.sortCarPriceFromLowerToHigherUsingStreamAPI();
+		System.out.println();
+		car.sortCarPriceFromHigherToLowerUsingStreamAPI();
         
         
 		
