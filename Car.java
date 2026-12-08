@@ -66,8 +66,21 @@ public class Car extends Vehical implements Comparable<Car>,Comparator<Car>{
 	
 	//sort car by price
 	public static void sortCarPrice() {
-//		Collections.sort(carList);
-		Collections.sort(carList, new Car());
+		List<Car> sortedList = new ArrayList<>(carList);
+		
+		//using comparable
+		Collections.sort(sortedList);
+	    System.out.println("Comparable Sorting:");
+	    for (Car c : sortedList) {
+	        System.out.println(c);
+	    }
+
+	    // Using Comparator
+	    Collections.sort(sortedList, new Car());
+	    System.out.println("Comparator Sorting:");
+	    for (Car c : sortedList) {
+	        System.out.println(c);
+	    }
 	}
 	
 	//override comparable method
@@ -100,7 +113,7 @@ public class Car extends Vehical implements Comparable<Car>,Comparator<Car>{
 	}
 	//Using StreamAPI
 	public void printCarListUsingStramAPI() {
-		carList.stream().map(s->s).forEach(s->System.out.println(s));
+		carList.stream().forEach(s->System.out.println(s));
 	}
 
 	//2.print total price of cars 
@@ -133,11 +146,8 @@ public class Car extends Vehical implements Comparable<Car>,Comparator<Car>{
 	}
 	//Using StreamAPI
 	public void averagePriceOfCarUsingStreamAPI() {
-		double avgPrice=carList.stream()
-				.mapToDouble(s->s.getVehicalPrice())
-				.average()
-				.orElse(0.0);
-		System.out.println("Average Price: " +String.format("%.2f", avgPrice));
+		double avgPrice=carList.stream().mapToDouble(s->s.getVehicalPrice()).average().getAsDouble();
+		System.out.println("Average Price: "+avgPrice);
 	}
 	
 	//4.print count of cars
@@ -172,7 +182,7 @@ public class Car extends Vehical implements Comparable<Car>,Comparator<Car>{
 	public void maxPriceOfCarUsingStreamAPI() {
 		double maxPrice=carList.stream()
 				.mapToDouble(c->c.getVehicalPrice())
-				.max().orElse(0);
+				.max().getAsDouble();
 		System.out.println("Maximum Price: "+maxPrice);
 	}
 	
@@ -180,7 +190,7 @@ public class Car extends Vehical implements Comparable<Car>,Comparator<Car>{
 	//6.print minimum price of car
 	public void minPriceOfCar() {
 		Iterator<Car> itr=Car.carList.iterator();
-	    double minPrice = itr.next().getVehicalPrice();
+		double minPrice = Double.MAX_VALUE;
 		while(itr.hasNext()) {
 			Car c=itr.next();
 			if(minPrice>c.getVehicalPrice()) {
@@ -193,7 +203,7 @@ public class Car extends Vehical implements Comparable<Car>,Comparator<Car>{
 	public void minPriceOfCarUsingStreamAPI() {
 		double minPrice=carList.stream()
 				.mapToDouble(c->c.getVehicalPrice())
-				.min().orElse(0);
+				.min().getAsDouble();
 		System.out.println("Minimum Price: "+minPrice);
 	}
 	
