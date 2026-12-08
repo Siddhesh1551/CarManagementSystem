@@ -29,11 +29,12 @@ public class Car extends Vehical implements Comparable<Car>,Comparator<Car>{
 		this.carModel = carModel;
 		this.driveType = driveType;
 	}
-	public Car(String vehicalBrand, String vehicalColour, int vehicalSpeed, double vehicalPrice,String carType, String carModel, String driveType) {
+	public Car(String vehicalBrand, String vehicalColour, int vehicalSpeed, double vehicalPrice,String carType, String carModel, String driveType,  Fuel fuel) {
 		super(vehicalBrand, vehicalColour, vehicalSpeed, vehicalPrice);
 		this.carType = carType;
 		this.carModel = carModel;
 		this.driveType = driveType;
+		this.fuel = fuel;
 		carList.add(this);
 	}
 	
@@ -89,13 +90,189 @@ public class Car extends Vehical implements Comparable<Car>,Comparator<Car>{
 		 return Double.compare(c2.getVehicalPrice(),c1.getVehicalPrice());
 	 }	
 	
-	//print car List
-	public static void printCarList() {
+	//1.print all car information in list
+	public void printCarList() {
 		Iterator<Car> itr = Car.carList.iterator();
         while (itr.hasNext()) {
             Car c = itr.next();
             System.out.println(c);
         }
+	}
+	//Using StreamAPI
+	public void printCarListUsingStramAPI() {
+		carList.stream().map(s->s).forEach(s->System.out.println(s));
+	}
+
+	//2.print total price of cars 
+	public void totalPriceOfCar() {
+		Iterator<Car> itr=Car.carList.iterator();
+		double totalPrice=0;
+		while(itr.hasNext()) {
+			Car c=itr.next();
+			totalPrice=totalPrice+c.getVehicalPrice();
+		}
+		System.out.println("Total Price: " + String.format("%.2f", totalPrice));		
+	}
+	//Using StreamAPI
+	public void totalPriceOfCarUsingStreamAPI() {
+		double totalPriceOfCar=carList.stream().mapToDouble(s->s.getVehicalPrice()).sum();
+		System.out.println("Total Price Of Car: "+totalPriceOfCar);		
+	}
+	
+	//3.print average price of car
+	public void averagePriceOfCar() {
+		Iterator<Car> itr=Car.carList.iterator();
+		double totalPrice=0;
+		double averagePrice=0;
+		while(itr.hasNext()) {
+			Car c=itr.next();
+			totalPrice=totalPrice+c.getVehicalPrice();
+		}
+		averagePrice=totalPrice/Car.carList.size();
+		System.out.println("Average Price: " +String.format("%.2f", averagePrice));
+	}
+	//Using StreamAPI
+	public void averagePriceOfCarUsingStreamAPI() {
+		double avgPrice=carList.stream()
+				.mapToDouble(s->s.getVehicalPrice())
+				.average()
+				.orElse(0.0);
+		System.out.println("Average Price: " +String.format("%.2f", avgPrice));
+	}
+	
+	//4.print count of cars
+	public void countOfCars() {
+		Iterator<Car> itr=Car.carList.iterator();
+		int carCount=0;
+		while(itr.hasNext()) {
+			Car c=itr.next();
+			carCount++;
+		}
+		System.out.println("Total Cars: "+carCount);
+	}
+	//Using StreamAPI
+	public void countCarsUsingStramAPI() {
+		long countCars=carList.stream().count();
+		System.out.println("Total Cars: "+countCars);
+	}
+	
+	//5.print max price of car
+	public void maxPriceOfCar() {
+		Iterator<Car> itr=Car.carList.iterator();
+		double maxPrice=0;
+		while(itr.hasNext()) {
+			Car c=itr.next();
+			if(maxPrice<c.getVehicalPrice()) {
+				maxPrice=c.getVehicalPrice();
+			}
+		}
+		System.out.println("Maximum Price: " + String.format("%.2f", maxPrice));
+	}
+	//Using StreamAPI
+	public void maxPriceOfCarUsingStreamAPI() {
+		double maxPrice=carList.stream()
+				.mapToDouble(c->c.getVehicalPrice())
+				.max().orElse(0);
+		System.out.println("Maximum Price: "+maxPrice);
+	}
+	
+	
+	//6.print minimum price of car
+	public void minPriceOfCar() {
+		Iterator<Car> itr=Car.carList.iterator();
+	    double minPrice = itr.next().getVehicalPrice();
+		while(itr.hasNext()) {
+			Car c=itr.next();
+			if(minPrice>c.getVehicalPrice()) {
+				minPrice=c.getVehicalPrice();
+			}
+		}
+		System.out.println("Minimum Price: " + String.format("%.2f", minPrice));
+	}
+	//Using StreamAPI
+	public void minPriceOfCarUsingStreamAPI() {
+		double minPrice=carList.stream()
+				.mapToDouble(c->c.getVehicalPrice())
+				.min().orElse(0);
+		System.out.println("Minimum Price: "+minPrice);
+	}
+	
+	//7.print car information that have petrol as fuel 
+	public void carHasPetrolAsFuel() {
+		Iterator<Car> itr=Car.carList.iterator();
+		while(itr.hasNext()) {
+			Car c=itr.next();
+			if(c.getFuel() instanceof Petrol) {
+				System.out.println(c);
+			}
+		}
+	}
+	//Using StreamAPI
+	public void carHasPetrolAsFuelUsingStreamAPI() {
+		carList.stream().filter(c -> c.getFuel() instanceof Petrol).forEach(c -> System.out.println(c));
+	}
+	
+	
+	//8.print car information that have diesel as fuel 
+	public void carHasDieselAsFuel() {
+		Iterator<Car> itr=Car.carList.iterator();
+		while(itr.hasNext()) {
+			Car c=itr.next();
+			if(c.getFuel() instanceof Diesel) {
+				System.out.println(c);
+			}
+		}
+	}
+	//Using StreamAPI
+	public void carHasDieselAsFuelUsingStreamAPI() {
+		carList.stream().filter(c -> c.getFuel() instanceof Diesel).forEach(c -> System.out.println(c));
+	}
+	
+	//9.print car information that have cng as fuel 
+	public void carHasCNGAsFuel() {
+		Iterator<Car> itr=Car.carList.iterator();
+		while(itr.hasNext()) {
+			Car c=itr.next();
+			if(c.getFuel() instanceof Cng) {
+				System.out.println(c);
+			}
+		}
+	}
+	//Using StreamAPI
+	public void carHasCNGAsFuelUsingStreamAPI() {
+		carList.stream().filter(c -> c.getFuel() instanceof Cng).forEach(c -> System.out.println(c));
+	}		
+		
+	//10.print car information by price from lower to higher 
+	public void sortCarPriceFromLowerToHigher() {
+		Collections.sort(carList);
+		Iterator<Car> itr = carList.iterator();
+	    while (itr.hasNext()) {
+	        Car c = itr.next();
+	        System.out.println(c);
+	    }
+	}
+	//Using StreamAPI
+	public void sortCarPriceFromLowerToHigherUsingStreamAPI() {
+		carList.stream().sorted((c1, c2) -> Double
+			.compare(c1.getVehicalPrice(), c2.getVehicalPrice()))
+			.forEach(c -> System.out.println(c));
+	}
+	
+	//11.print car information by price from Higher to lower 
+	public void sortCarPriceFromHigherToLower() {
+		Collections.sort(carList, new Car());
+		Iterator<Car> itr = carList.iterator();
+	    while (itr.hasNext()) {
+	        Car c = itr.next();
+	        System.out.println(c);
+	    }
+	}
+	//Using StreamAPI
+	public void sortCarPriceFromHigherToLowerUsingStreamAPI() {
+		carList.stream().sorted((c1, c2) -> Double
+			.compare(c2.getVehicalPrice(), c1.getVehicalPrice()))
+			.forEach(c -> System.out.println(c));
 	}
 	
 	//update car into array
