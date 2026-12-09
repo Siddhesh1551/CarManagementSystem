@@ -255,8 +255,9 @@ public class Car extends Vehical implements Comparable<Car>,Comparator<Car>{
 		
 	//10.print car information by price from lower to higher 
 	public void sortCarPriceFromLowerToHigher() {
-		Collections.sort(carList);
-		Iterator<Car> itr = carList.iterator();
+		List<Car> sortedList = new ArrayList<>(carList);
+		Collections.sort(sortedList);
+		Iterator<Car> itr = sortedList.iterator();
 	    while (itr.hasNext()) {
 	        Car c = itr.next();
 	        System.out.println(c);
@@ -264,15 +265,17 @@ public class Car extends Vehical implements Comparable<Car>,Comparator<Car>{
 	}
 	//Using StreamAPI
 	public void sortCarPriceFromLowerToHigherUsingStreamAPI() {
-		carList.stream().sorted((c1, c2) -> Double
+		List<Car> sortedList = new ArrayList<>(carList);
+		sortedList.stream().sorted((c1, c2) -> Double
 			.compare(c1.getVehicalPrice(), c2.getVehicalPrice()))
 			.forEach(c -> System.out.println(c));
 	}
 	
 	//11.print car information by price from Higher to lower 
 	public void sortCarPriceFromHigherToLower() {
-		Collections.sort(carList, new Car());
-		Iterator<Car> itr = carList.iterator();
+		List<Car> sortedList = new ArrayList<>(carList);
+		Collections.sort(sortedList, new Car());
+		Iterator<Car> itr = sortedList.iterator();
 	    while (itr.hasNext()) {
 	        Car c = itr.next();
 	        System.out.println(c);
@@ -280,7 +283,8 @@ public class Car extends Vehical implements Comparable<Car>,Comparator<Car>{
 	}
 	//Using StreamAPI
 	public void sortCarPriceFromHigherToLowerUsingStreamAPI() {
-		carList.stream().sorted((c1, c2) -> Double
+		List<Car> sortedList = new ArrayList<>(carList);
+		sortedList.stream().sorted((c1, c2) -> Double
 			.compare(c2.getVehicalPrice(), c1.getVehicalPrice()))
 			.forEach(c -> System.out.println(c));
 	}
